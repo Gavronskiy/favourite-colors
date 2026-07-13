@@ -4,7 +4,7 @@
 
 int main()
 {
-    Colors colors;
+    Colors* colors = Colors::getInstance();
 
     while (true)
     {
@@ -22,7 +22,7 @@ int main()
             unsigned int favoriteColor = 0;
             std::cin >> favoriteColor;
 
-            colors.addColor(favoriteColor);
+            colors->addColor(favoriteColor);
 
             break;
         }
@@ -34,7 +34,7 @@ int main()
             unsigned int favoriteColor = 0;
             std::cin >> favoriteColor;
 
-            colors.removeColor(favoriteColor);
+            colors->removeColor(favoriteColor);
 
             break;
         }
@@ -48,7 +48,7 @@ int main()
                 unsigned int processing = 1;
                 processing = processing << index;
 
-                if ((colors.favouriteColors & processing) > 0)
+                if ((colors->favouriteColors & processing) > 0)
                 {
                     if (index == 0) std::cout << "Red\n";
                     if (index == 1) std::cout << "Blue\n";
