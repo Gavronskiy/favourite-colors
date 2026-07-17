@@ -14,4 +14,7 @@ private:
     static Colors* instance;
 
     Colors() = default;
+
+    Colors(const Colors&) = delete;
+    Colors& operator=(const Colors&) = delete;
 };
